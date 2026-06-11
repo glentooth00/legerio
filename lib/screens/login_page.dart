@@ -41,7 +41,7 @@ class _LoginPageState extends State<LoginPage>
           Positioned.fill(
             child: AnimatedBuilder(
               animation: controller,
-              builder: (_, __) {
+              builder: (_, _) {
                 return CustomPaint(
                   painter: BubblePainter(controller.value),
                 );
@@ -64,10 +64,10 @@ class _LoginPageState extends State<LoginPage>
                       // 🤍 soft premium glass (no border)
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(30),
-                        color: Colors.white.withOpacity(0.22),
+                        color: Colors.white.withValues(alpha: 0.22),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.10),
+                            color: Colors.black.withValues(alpha: 0.10),
                             blurRadius: 35,
                             offset: const Offset(0, 18),
                           ),
@@ -238,7 +238,7 @@ class BubblePainter extends CustomPainter {
     ];
 
     for (int i = 0; i < 12; i++) {
-      paint.color = bubbles[i % bubbles.length].withOpacity(0.08);
+      paint.color = bubbles[i % bubbles.length].withValues(alpha: 0.08);
 
       final x = size.width *
           ((i * 0.13 + progress * (0.3 + i * .02)) % 1);

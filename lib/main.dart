@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:legerio/auth/auth_container.dart';
-import 'screens/login_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
